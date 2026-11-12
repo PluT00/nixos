@@ -13,14 +13,18 @@
 
     walker.url = "github:abenz1267/walker";
     elephant.url = "github:abenz1267/elephant";
+
+    qylock.url = "github:Darkkal44/qylock";
   };
 
   outputs =
-    { self, nixpkgs, home-manager, ... }@inputs: {
+    { self, nixpkgs, home-manager, qylock, ... }@inputs: {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          ./configuration.nix
+            ./configuration.nix
+
+            qylock.nixosModules.default
 
             home-manager.nixosModules.home-manager
             {

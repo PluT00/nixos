@@ -18,17 +18,19 @@
         fd
         fzf
         resvg
+        ripgrep
 
         gcr_3
 
         telegram-desktop
+        teamspeak6-client
     ];
 
     home.pointerCursor = {
         enable = true;
 
-        package = pkgs.adwaita-icon-theme;
-        name = "Adwaita";
+        package = pkgs.catppuccin-cursors.mochaDark;
+        name = "catppuccin-mocha-dark-cursors";
         size = 24;
 
         gtk.enable = true;
@@ -60,7 +62,7 @@
         };
 
         shellAbbrs = {
-            nrs = "sudo nixos-rebuild switch --flake /home/plut00/nixos/";
+            nosr = "sudo nixos-rebuild switch --flake /home/plut00/nixos/";
             nfu = "sudo nix flake update nixpkgs --flake /home/plut00/nixos/";
         };
 

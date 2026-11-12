@@ -48,7 +48,7 @@
     # };
 
     # Enable the X11 windowing system.
-    # services.xserver.enable = true;
+    services.xserver.enable = true;
 
     nixpkgs.config.allowUnfree = true;
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -132,7 +132,7 @@
         kitty
         wl-clipboard
         imagemagick
-        adwaita-icon-theme
+        catppuccin-cursors.mochaDark
         zenity
     ];
 
@@ -173,14 +173,50 @@
 
     environment.sessionVariables = {
         NIXOS_OZONE_WL = "1";
+        XCURSOR_THEME = "catppuccin-mocha-dark-cursors";
+        XCURSOR_SIZE = "24";
     };
 
-    services.displayManager.regreet = {
+    services.displayManager.sddm = {
         enable = true;
+        wayland.enable = false;
+
+        settings = {
+            Theme = {
+                CursorTheme = "catppuccin-mocha-dark-cursors";
+                CursorSize = 24;
+            };
+        };
+
+
+        setupScript = ''
+            ${pkgs.xrdb}/bin/xrdb -merge - <<EOF
+            Xcursor.theme: catppuccin-mocha-dark-cursors
+            Xcursor.size: 24
+            EOF
+
+            ${pkgs.xorg.xrandr}/bin/xrandr \
+                --output DP-2 \
+                --mode 2560x1440 \
+                --rate 279.96
+        '';
+    };
+
+    services.libinput = {
+        enable = true;
+
+        mouse = {
+            accelProfile = "flat";
+            accelSpeed = "-0.5";
+        };
+    };
+
+    programs.qylock = {
+        enable = true;
+        theme = "pixel-dusk-city";
     };
 
     services.gnome.gnome-keyring.enable = true;
-    security.pam.services.greetd.enableGnomeKeyring = true;
 
     # Some programs need SUID wrappers, can be configured further or are
     # started in user sessions.
