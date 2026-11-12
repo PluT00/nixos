@@ -1,0 +1,43 @@
+{
+  description = "NixOS flake";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    catppuccin.url = "github:catppuccin/nix";
+
+    walker.url = "github:abenz1267/walker";
+    elephant.url = "github:abenz1267/elephant";
+  };
+
+  outputs =
+    { self, nixpkgs, home-manager, ... }@inputs: {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./configuration.nix
+
+            home-manager.nixosModules.home-manager
+            {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+
+                home-manager.extraSpecialArgs = { inherit inputs; };
+
+                home-manager.sharedModules = [
+                    inputs.walker.homeManagerModules.default
+                    inputs.catppuccin.homeModules.default
+                ];
+
+                home-manager.users.plut00 = import ./home.nix;
+            }
+        ];
+
+      };
+    };
+}
