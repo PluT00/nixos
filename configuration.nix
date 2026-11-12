@@ -195,7 +195,7 @@
             Xcursor.size: 24
             EOF
 
-            ${pkgs.xorg.xrandr}/bin/xrandr \
+            ${pkgs.xrandr}/bin/xrandr \
                 --output DP-2 \
                 --mode 2560x1440 \
                 --rate 279.96

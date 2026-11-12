@@ -19,6 +19,7 @@
         fzf
         resvg
         ripgrep
+        fetch
 
         gcr_3
 
