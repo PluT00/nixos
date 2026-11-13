@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+    imports = [
+        ./home/qylock.nix
+    ];
+
     home.username = "plut00";
     home.homeDirectory = "/home/plut00";
 
@@ -23,9 +27,16 @@
 
         gcr_3
 
+        mpvpaper
+
         telegram-desktop
         teamspeak6-client
+        vlc
     ];
+
+    fonts.fontconfig.enable = true;
+
+    home.file.".local/share/fonts/The Last Shuriken.ttf".source = ./fonts/TheLastShuriken.ttf;
 
     home.pointerCursor = {
         enable = true;
