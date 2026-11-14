@@ -18,28 +18,35 @@
   };
 
   outputs =
-    { self, nixpkgs, home-manager, qylock, ... }@inputs: {
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      qylock,
+      ...
+    }@inputs:
+    {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-            qylock.nixosModules.default
+          qylock.nixosModules.default
 
-            ./configuration.nix
+          ./configuration.nix
 
-            home-manager.nixosModules.home-manager
-            {
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
 
-                home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.extraSpecialArgs = { inherit inputs; };
 
-                home-manager.sharedModules = [
-                    inputs.walker.homeManagerModules.default
-                    inputs.catppuccin.homeModules.default
-                ];
+            home-manager.sharedModules = [
+              inputs.walker.homeManagerModules.default
+              inputs.catppuccin.homeModules.default
+            ];
 
-                home-manager.users.plut00 = import ./home.nix;
-            }
+            home-manager.users.plut00 = import ./home.nix;
+          }
         ];
 
       };

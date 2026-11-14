@@ -1,10 +1,10 @@
 { pkgs, ... }:
 
 {
-    programs.lazygit = {
-        enable = true;
-        settings = {
-            os.editPreset = "nvim";
-        };
+  programs.lazygit = {
+    enable = true;
+    settings = {
+      os.editPreset = "nvim";
     };
+  };
 }

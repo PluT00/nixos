@@ -1,8 +1,8 @@
 { pkgs, ... }:
 
 {
-    services.hardware.openrgb = {
-        enable = true;
-        startupProfile = "Blue";
-    };
+  services.hardware.openrgb = {
+    enable = true;
+    startupProfile = "Blue";
+  };
 }

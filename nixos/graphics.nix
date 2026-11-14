@@ -1,27 +1,27 @@
 { pkgs, config, ... }:
 
 {
-    # Enable the X11 windowing system for sddm
-    services.xserver.enable = true;
+  # Enable the X11 windowing system for sddm
+  services.xserver.enable = true;
 
-    hardware.graphics = {
-        enable = true;
-        enable32Bit = true;
-    };
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
 
-    services.xserver.videoDrivers = [ "nvidia" ];
+  services.xserver.videoDrivers = [ "nvidia" ];
 
-    hardware.nvidia = {
-        modesetting.enable = true;
+  hardware.nvidia = {
+    modesetting.enable = true;
 
-        powerManagement.enable = false;
+    powerManagement.enable = false;
 
-        powerManagement.finegrained = false;
+    powerManagement.finegrained = false;
 
-        open = true;
+    open = true;
 
-        nvidiaSettings = true;
+    nvidiaSettings = true;
 
-        package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
-    };
+    package = config.boot.kernelPackages.nvidiaPackages.bleeding_edge;
+  };
 }
