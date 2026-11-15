@@ -31,6 +31,7 @@
     gopls
     gotools
     golangci-lint
+    golangci-lint-langserver
     delve
     gomodifytags
     gotests

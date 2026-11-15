@@ -8,6 +8,7 @@
     ./home/packages/dropbox.nix
     ./home/packages/fish.nix
     ./home/packages/git.nix
+    ./home/packages/helix.nix
     ./home/packages/keepassxc.nix
     ./home/packages/kitty.nix
     ./home/packages/lazygit.nix

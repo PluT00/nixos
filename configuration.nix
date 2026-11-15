@@ -51,6 +51,7 @@
     imagemagick
     catppuccin-cursors.mochaDark
     zenity
+    unzip
 
     # For qylock bg player
     gst_all_1.gstreamer
