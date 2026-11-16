@@ -22,6 +22,9 @@
           left = [
             "mode"
             "spinner"
+            "diagnostics"
+            "file-encoding"
+            "file-type"
           ];
           center = [
             "file-name"
@@ -29,9 +32,6 @@
             "file-modification-indicator"
           ];
           right = [
-            "file-encoding"
-            "file-type"
-            "diagnostics"
             "selections"
             "register"
             "position"
