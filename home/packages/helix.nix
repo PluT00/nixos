@@ -17,6 +17,27 @@
           cursor-line = "warning";
           other-lines = "error";
         };
+
+        statusline = {
+          left = [
+            "mode"
+            "spinner"
+          ];
+          center = [
+            "file-name"
+            "read-only-indicator"
+            "file-modification-indicator"
+          ];
+          right = [
+            "file-encoding"
+            "file-type"
+            "diagnostics"
+            "selections"
+            "register"
+            "position"
+            "position-percentage"
+          ];
+        };
       };
 
       keys = {

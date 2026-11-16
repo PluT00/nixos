@@ -2,6 +2,10 @@
 
 {
   home.packages = with pkgs; [
+    gcc
+    tree-sitter
+    gnumake
+
     # Markdown
     pandoc
 
