@@ -20,6 +20,12 @@
           other-lines = "error";
         };
 
+        indent-guides = {
+          render = true;
+          character = "┊";
+          skip-levels = 0;
+        };
+
         statusline = {
           left = [
             "mode"
