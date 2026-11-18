@@ -23,4 +23,10 @@
       };
     };
   };
+
+  catppuccin.lazygit = {
+    enable = true;
+    flavor = "mocha";
+    accent = "blue";
+  };
 }

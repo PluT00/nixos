@@ -26,5 +26,4 @@
     flavor = "mocha";
     accent = "lavender";
   };
-  catppuccin.lazygit.enable = true;
 }

@@ -3,6 +3,7 @@
 {
   programs.helix = {
     enable = true;
+    package = pkgs.steelix;
 
     settings = {
       editor = {
@@ -11,6 +12,7 @@
         cursorline = true;
         bufferline = "multiple";
         auto-format = true;
+        default-yank-register = "+";
 
         end-of-line-diagnostics = "hint";
         inline-diagnostics = {
@@ -44,10 +46,24 @@
         normal = {
           "{" = "goto_prev_paragraph";
           "}" = "goto_next_paragraph";
+          "H" = "goto_previous_buffer";
+          "L" = "goto_next_buffer";
+          C-h = "jump_view_left";
+          C-j = "jump_view_down";
+          C-k = "jump_view_up";
+          C-l = "jump_view_right";
+
+          space.g = {
+            m = "changed_file_picker";
+          };
         };
         select = {
           "{" = "goto_prev_paragraph";
           "}" = "goto_next_paragraph";
+          C-h = "jump_view_left";
+          C-j = "jump_view_down";
+          C-k = "jump_view_up";
+          C-l = "jump_view_right";
         };
       };
     };
@@ -61,4 +77,9 @@
       ];
     };
   };
+
+  home.packages = with pkgs; [
+    steel
+    rustup
+  ];
 }
