@@ -59,8 +59,11 @@
           C-k = "jump_view_up";
           C-l = "jump_view_right";
 
-          space.g = {
-            m = "changed_file_picker";
+          space = {
+            g = {
+              m = "changed_file_picker";
+              b = ":echo %sh{git blame -L %{cursor_line},+1 %{buffer_name}}";
+            };
           };
         };
         select = {
