@@ -40,6 +40,8 @@
     ripgrep
     fetch
 
+    nmap
+
     gcr_3
 
     mpvpaper

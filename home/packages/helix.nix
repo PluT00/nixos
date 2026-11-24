@@ -2,7 +2,7 @@
 
 {
   programs.helix = {
-    enable = true;
+    enable = false;
     package = pkgs.steelix;
 
     settings = {

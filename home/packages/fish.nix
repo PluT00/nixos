@@ -5,7 +5,7 @@
     enable = true;
 
     interactiveShellInit = ''
-      set -gx EDITOR hx
+      set -gx EDITOR nvim
 
       function fish_greeting
           echo \n

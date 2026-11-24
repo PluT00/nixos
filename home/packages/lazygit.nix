@@ -13,7 +13,7 @@
   programs.lazygit = {
     enable = true;
     settings = {
-      os.editPreset = "helix";
+      os.editPreset = "neovim";
       git = {
         diffRenderers = [
           {
