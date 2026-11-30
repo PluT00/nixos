@@ -58,5 +58,11 @@
     typescript-language-server
     eslint
     prettier
+
+    vscode-langservers-extracted
+
+    yaml-language-server
+    taplo
+    graphql-language-service-cli
   ];
 }

@@ -47,6 +47,7 @@
     catppuccin-cursors.mochaDark
     zenity
     unzip
+    zip
 
     # For qylock bg player
     gst_all_1.gstreamer

@@ -13,10 +13,11 @@
       shell = "${pkgs.fish}/bin/fish";
       cursor_shape = "beam";
       cursor_trail = 1;
-      background_opacity = 0.99;
       confirm_os_window_close = 0;
     };
+  };
 
-    themeFile = "Catppuccin-Mocha";
+  stylix.targets.kitty = {
+    fonts.enable = false;
   };
 }

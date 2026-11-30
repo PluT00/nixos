@@ -19,11 +19,4 @@
     gtk.enable = true;
     x11.enable = true;
   };
-
-  catppuccin = {
-    enable = true;
-    autoEnable = true;
-    flavor = "mocha";
-    accent = "lavender";
-  };
 }
