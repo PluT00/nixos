@@ -1,9 +1,6 @@
 { config, ... }:
 
 {
-  # Enable the X11 windowing system for sddm
-  services.xserver.enable = true;
-
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

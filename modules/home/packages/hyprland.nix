@@ -13,7 +13,7 @@
   ];
 
   xdg.configFile."hypr" = {
-    source = ./hyprland;
+    source = ../../../assets/hyprland;
     recursive = true;
   };
 }

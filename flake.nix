@@ -35,7 +35,7 @@
         modules = [
           qylock.nixosModules.default
 
-          ./configuration.nix
+          ./hosts/desktop
 
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
@@ -52,7 +52,7 @@
               inputs.walker.homeManagerModules.default
             ];
 
-            home-manager.users.plut00 = import ./home.nix;
+            home-manager.users.plut00 = import ./users/plut00;
           }
         ];
 

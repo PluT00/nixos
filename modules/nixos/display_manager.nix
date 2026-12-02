@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  # Enable the X11 windowing system for sddm
+  services.xserver.enable = true;
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
@@ -19,9 +22,9 @@
       EOF
 
       ${pkgs.xrandr}/bin/xrandr \
-          --output DP-2 \
-          --mode 2560x1440 \
-          --rate 279.96
+            --output DP-2 \
+            --mode 2560x1440 \
+            --rate 279.96
     '';
   };
 

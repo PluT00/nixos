@@ -3,7 +3,7 @@
 {
   fonts.fontconfig.enable = true;
 
-  home.file.".local/share/fonts/The Last Shuriken.ttf".source = ./fonts/TheLastShuriken.ttf;
+  home.file.".local/share/fonts/The Last Shuriken.ttf".source = ../../assets/fonts/TheLastShuriken.ttf;
 
   gtk = {
     enable = true;
