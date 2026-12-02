@@ -1,4 +1,4 @@
-{ ... }:
+{ config, pkgs, ... }:
 
 {
   programs.walker = {
@@ -12,4 +12,8 @@
       };
     };
   };
+
+  home.activation.restartElephant = config.lib.dag.entryAfter [ "reloadSystemd" ] ''
+    run ${pkgs.systemd}/bin/systemctl --user try-restart elephant.service
+  '';
 }

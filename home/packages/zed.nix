@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   programs.zed-editor = {
@@ -16,6 +16,12 @@
       "dockerfile"
       "graphql"
       "plantuml"
+      "make"
+      "proto"
+      "git-firefly"
+      "xml"
+      "catppuccin"
+      "catppuccin-icons"
     ];
 
     userSettings = {
@@ -28,8 +34,17 @@
         toggle_relative_line_numbers = true;
       };
 
+      which_key = {
+        enabled = true;
+        delay_ms = 200;
+      };
+
+      show_wrap_guides = true;
+      wrap_guides = [ 80 120 ];
+      soft_wrap = "none";
+
       cursor_blink = false;
-      vertical_scroll_margin = 5;
+      vertical_scroll_margin = 10;
 
       load_direnv = "shell_hook";
 
@@ -38,8 +53,12 @@
         metrics = false;
       };
 
+      icon_theme = "Catppuccin Mocha";
+
       project_panel = {
         dock = "left";
+        file_icons = true;
+        git_status = true;
       };
 
       git_panel = {
@@ -49,7 +68,17 @@
       terminal = {
         dock = "bottom";
         working_directory = "current_project_directory";
+
+        shell = {
+          program = "fish";
+        };
       };
+
+      restore_on_startup = "last_session";
+      restore_on_file_reopen = true;
+
+      default_open_behavior = "existing_window";
+      cli_default_open_behavior = "existing_window";
 
       agent = {
         dock = "right";
@@ -89,5 +118,15 @@
         };
       };
     };
+
+    userKeymaps = [
+      {
+        context = "Editor && (showing_completions || showing_code_actions)";
+        bindings = {
+          "tab" = "editor::ContextMenuNext";
+          "shift-tab" = "editor::ContextMenuPrevious";
+        };
+      }
+    ];
   };
 }
